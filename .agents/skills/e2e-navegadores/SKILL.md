@@ -56,6 +56,7 @@ Diferenças reais entre motores, encontradas em 2026-10-13:
 - **Áudio que falhou.** Depois de um `play()` em arquivo que não carrega, Firefox e WebKit deixam `paused` em `false`. "Está tocando" se mede pelo tempo andando.
 - **Imagem pedida duas vezes.** O WebKit repete o pedido de uma mesma imagem. Compare conjuntos, não listas.
 - **Foco depois de fechar um `<dialog>`.** Quando o diálogo abre sozinho, sem foco anterior para devolver, o Chromium deixa o foco na página e o WebKit às vezes o deixa no botão do diálogo já fechado. Ao fechar, tire o foco de dentro dele (`lib/intro.ts`).
+- **Rolagem suave seguida de `overflow-x: hidden`.** No Firefox, trocar `overflow-x` de `auto` para `hidden` no mesmo turno depois de chamar `scrollIntoView({ behavior: 'smooth' })` cancela a animação de rolagem (encontrado em 2026-12-13, issue #131). Aplique o atributo/estilo de bloqueio antes de chamar `scrollIntoView`.
 
 Do ambiente de teste:
 
