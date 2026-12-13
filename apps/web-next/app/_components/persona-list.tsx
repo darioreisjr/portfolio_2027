@@ -53,20 +53,23 @@ function focusQuietly(element: HTMLElement | null | undefined) {
 
 /** Escolhe um personagem: os outros somem (CSS) e o painel dele aparece. */
 function select(list: HTMLElement, item: HTMLLIElement) {
+  list.setAttribute('data-selected', '');
+  item.setAttribute('data-selected', '');
+  item.querySelector('a.persona')?.setAttribute('aria-expanded', 'true');
+  item.querySelector('.persona-actions')?.removeAttribute('hidden');
+
+  // Rola depois de aplicar `data-selected` (`overflow-x: hidden`): no Firefox,
+  // trocar `overflow-x` de `auto` para `hidden` depois de iniciar uma rolagem
+  // suave cancela a animação e deixa o personagem vizinho fora da tela.
   const smooth =
     !matchMedia('(prefers-reduced-motion: reduce)').matches &&
     !document.querySelector<HTMLInputElement>('.home-motion input')?.checked;
-
   item.scrollIntoView({
     behavior: smooth ? 'smooth' : 'instant',
     inline: 'center',
     block: 'nearest',
   });
 
-  list.setAttribute('data-selected', '');
-  item.setAttribute('data-selected', '');
-  item.querySelector('a.persona')?.setAttribute('aria-expanded', 'true');
-  item.querySelector('.persona-actions')?.removeAttribute('hidden');
   sfx(PICK, [...list.children].indexOf(item));
   // O foco em "Entrar" faz o leitor de tela anunciar a frase e a descrição.
   focusQuietly(item.querySelector<HTMLAnchorElement>('.persona-enter'));
